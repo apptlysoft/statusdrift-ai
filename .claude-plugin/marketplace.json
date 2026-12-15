@@ -9,7 +9,7 @@
     {
       "name": "statusdrift",
       "source": "./",
-      "description": "Uptime monitoring, incidents and status pages from StatusDrift: the MCP server plus workflow skills."
+      "description": "Work with your StatusDrift account: uptime monitors, incidents, status pages, maintenance and on-call kept in StatusDrift. The MCP server plus workflow skills."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "statusdrift",
-  "version": "0.1.0",
-  "description": "Uptime monitoring, incidents and status pages from StatusDrift: the MCP server plus skills for investigating downtime, running incidents, planning maintenance and reporting uptime.",
+  "version": "0.1.1",
+  "description": "Work with your StatusDrift account: uptime monitors, incidents, status pages, maintenance and on-call kept in StatusDrift. The MCP server plus skills for investigating downtime, running incidents, planning maintenance and reporting uptime. Not for other monitoring or paging products, or for general questions.",
   "author": {
     "name": "StatusDrift"
   },

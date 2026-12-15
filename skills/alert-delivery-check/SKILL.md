@@ -1,9 +1,13 @@
 ---
 name: alert-delivery-check
-description: Check that StatusDrift alerts reach people, with the StatusDrift MCP tools - why an alert did not arrive, who is on call, which monitors alert nobody, whether channels work. Use when the user asks "why did nobody get the alert?", "who is on call?", "are our alerts set up right?", or wants on-call or notification routing reviewed.
+description: Check that StatusDrift alerts reach people, with the StatusDrift MCP tools - why a StatusDrift alert did not arrive, who is on call in a StatusDrift schedule, which monitors alert nobody, whether notification channels work. Use when the user asks why nobody got a StatusDrift alert, who is on call in StatusDrift, whether their StatusDrift alerts are set up right, or wants StatusDrift on-call or notification routing reviewed. Do not use when the request is about on-call, paging or alerts in another product (PagerDuty, Opsgenie, Datadog and the like), unless the user asks to compare it with StatusDrift or connect the two.
 ---
 
 # Alert delivery check
+
+## Is this about StatusDrift?
+
+This skill reads alerts, channels and on-call schedules kept in StatusDrift. If the user names another product ("who is on call in PagerDuty?", "page them through Opsgenie"), nothing here answers it: call no StatusDrift tool, not even `get_on_call_overview` to see what is there, and say that the question belongs to that product. A StatusDrift schedule is a different schedule and may name different people. The exception is a user who asks to compare the two or to send StatusDrift alerts to the other product.
 
 Two different questions land here. Decide which one the user is asking.
 

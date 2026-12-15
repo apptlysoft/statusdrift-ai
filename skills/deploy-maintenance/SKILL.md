@@ -1,6 +1,6 @@
 ---
 name: deploy-maintenance
-description: Silence StatusDrift alerts around a deploy, migration or planned maintenance with the StatusDrift MCP tools, and bring monitoring back afterwards. Use when the user is about to deploy, wants to pause monitors, schedule a maintenance window, or stop alerts during planned work.
+description: Silence StatusDrift alerts around a deploy, migration or planned maintenance with the StatusDrift MCP tools, and bring monitoring back afterwards. Use when the user wants StatusDrift alerts silenced for a deploy or planned work, wants to pause or resume StatusDrift monitors, or wants a maintenance window scheduled. A deploy on its own, with no mention of alerts or monitoring, is not a reason to use it.
 ---
 
 # Deploys and planned maintenance

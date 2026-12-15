@@ -34,9 +34,9 @@ With it you can ask your agent things like:
 | `incident-response` | An incident from acknowledgement to postmortem |
 | `deploy-maintenance` | Silencing alerts around a deploy or planned work |
 | `uptime-report` | Uptime and SLA reports for a period |
-| `monitor-setup` | Monitoring a new website, API, server, job or domain |
+| `monitor-setup` | StatusDrift monitors for a new website, API, server, job or domain |
 | `status-page-update` | Announcements, component status and public updates |
-| `alert-delivery-check` | Why an alert did not arrive, and reviewing alert routing |
+| `alert-delivery-check` | Why a StatusDrift alert did not arrive, and reviewing alert routing and on-call |
 
 The skills describe procedures; the MCP server's own tool descriptions say what each tool takes. Skills ask for your confirmation before anything customers can see (status pages, public incident updates), anything that reaches people (test notifications, on-call changes) and anything that deletes.
 

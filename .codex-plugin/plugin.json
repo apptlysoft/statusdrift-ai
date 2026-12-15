@@ -1,7 +1,7 @@
 {
   "name": "statusdrift",
-  "version": "0.1.0",
-  "description": "Uptime monitoring, incidents and status pages from StatusDrift: the MCP server plus skills for investigating downtime, running incidents, planning maintenance and reporting uptime.",
+  "version": "0.1.1",
+  "description": "Work with your StatusDrift account: uptime monitors, incidents, status pages, maintenance and on-call kept in StatusDrift. The MCP server plus skills for investigating downtime, running incidents, planning maintenance and reporting uptime. Not for other monitoring or paging products, or for general questions.",
   "author": {
     "name": "StatusDrift",
     "url": "https://statusdrift.com"
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "StatusDrift",
     "shortDescription": "Monitors, incidents, uptime",
-    "longDescription": "Work with your StatusDrift account through the hosted StatusDrift MCP server: see which monitors are down and why, create and change monitors, run incidents from acknowledgement to postmortem, schedule maintenance windows, publish status page updates, check who is on call and report uptime against SLA targets. Seven skills cover the common workflows. Sign in with your StatusDrift account (OAuth, no API key). The plugin acts only within the organization and the permissions you approve, and some tools need features your StatusDrift plan includes.",
+    "longDescription": "Work with your StatusDrift account through the hosted StatusDrift MCP server: see which monitors are down and why, create and change monitors, run incidents from acknowledgement to postmortem, schedule maintenance windows, publish status page updates, check who is on call in your StatusDrift schedules and report uptime against SLA targets. Seven skills cover the common workflows. It works only with what is kept in StatusDrift: it does not read other monitoring or paging products, and it is not needed for general questions or for scripts you run yourself. Sign in with your StatusDrift account (OAuth, no API key). The plugin acts only within the organization and the permissions you approve, and some tools need features your StatusDrift plan includes.",
     "developerName": "StatusDrift",
     "category": "Developer Tools",
     "capabilities": [

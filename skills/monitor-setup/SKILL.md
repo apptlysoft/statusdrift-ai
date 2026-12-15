@@ -1,9 +1,17 @@
 ---
 name: monitor-setup
-description: Set up StatusDrift monitoring for a website, API, server, cron job or domain with the StatusDrift MCP tools - pick monitor types, create them, wire alerts, group them. Use when the user wants to monitor something new, add monitors for a service, or asks what they should be monitoring.
+description: Set up StatusDrift monitoring for a website, API, server, existing cron job or domain with the StatusDrift MCP tools - pick monitor types, create them, wire alerts, group them. Use when the user wants StatusDrift to monitor something new, wants monitors added to their StatusDrift account, or asks what they should be monitoring in StatusDrift. Do not use when the user asks for their own monitoring script, cron job or code to write and run themselves, or names another monitoring product.
 ---
 
 # Set up monitoring
+
+## First: does the user want a StatusDrift monitor?
+
+- **Yes**: they name StatusDrift, ask for a monitor, or are already working in their StatusDrift account. Carry on below.
+- **No**: they ask for something to write and run themselves ("write a bash script for cron that curls my site and emails me"). Write it and call no StatusDrift tool: not `list_monitors` to look for their URL, not `get_plan`. Use a placeholder such as `https://example.com` for a value they did not give. You may add one sentence saying that StatusDrift can do the same check, and leave it there.
+- **Watching a cron job they already have** is a StatusDrift task when they ask StatusDrift to do it: that is a `PUSH` monitor, below.
+
+The checks in the next section, the duplicate check included, come only after that.
 
 ## Before creating anything
 
