@@ -1,0 +1,49 @@
+name: Publish to the MCP Registry
+
+# Publishes server.json as com.statusdrift/statusdrift. Run it by hand
+# (Actions, "Run workflow") after raising the version in server.json: the
+# registry refuses a version it already has.
+#
+# The registry lets a name under com.statusdrift be published by whoever holds
+# the key that statusdrift.com vouches for. One-time setup:
+#   1. openssl genpkey -algorithm Ed25519 -out key.pem            (OpenSSL 3 or later)
+#   2. DNS TXT record on statusdrift.com itself (the apex):
+#        v=MCPv1; k=ed25519; p=<public key>
+#      where <public key> is:
+#        openssl pkey -in key.pem -pubout -outform DER | tail -c 32 | base64
+#   3. Repository secret MCP_PRIVATE_KEY, the private key as hex:
+#        openssl pkey -in key.pem -noout -text | sed -n '/priv:/,/pub:/p' | sed '1d;$d' | tr -d ' :\n'
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MCP_PUBLISHER_VERSION: v1.8.28
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check manifests and skills
+        run: scripts/check.sh
+
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+
+      - name: Validate server.json
+        run: ./mcp-publisher validate
+
+      - name: Sign in with the statusdrift.com key
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
+        run: ./mcp-publisher login dns --domain statusdrift.com
+
+      - name: Publish
+        run: ./mcp-publisher publish

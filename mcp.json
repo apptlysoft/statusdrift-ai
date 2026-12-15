@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "statusdrift": {
+      "url": "https://mcp.statusdrift.com/mcp"
+    }
+  }
+}

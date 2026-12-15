@@ -1,0 +1,15 @@
+{
+  "name": "statusdrift",
+  "description": "StatusDrift's plugin for AI agents: uptime monitoring, incidents and status pages.",
+  "owner": {
+    "name": "StatusDrift",
+    "url": "https://statusdrift.com"
+  },
+  "plugins": [
+    {
+      "name": "statusdrift",
+      "source": "./",
+      "description": "Uptime monitoring, incidents and status pages from StatusDrift: the MCP server plus workflow skills."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.statusdrift/statusdrift",
+  "title": "StatusDrift",
+  "description": "Uptime monitoring, incidents, status pages, on-call and SLA reports from StatusDrift.",
+  "version": "0.1.0",
+  "websiteUrl": "https://statusdrift.com",
+  "repository": {
+    "url": "https://github.com/apptlysoft/statusdrift-ai",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/apptlysoft/statusdrift-ai/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.statusdrift.com/mcp"
+    }
+  ]
+}

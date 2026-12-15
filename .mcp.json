@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "statusdrift": {
+      "type": "http",
+      "url": "https://mcp.statusdrift.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.statusdrift.com/oauth2/authorize",
+            "tokenUrl": "https://api.statusdrift.com/oauth2/token",
+            "registrationUrl": "https://api.statusdrift.com/oauth2/register",
+            "resource": "https://mcp.statusdrift.com/mcp",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}

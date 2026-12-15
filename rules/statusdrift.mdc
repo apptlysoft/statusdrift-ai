@@ -1,0 +1,14 @@
+---
+description: Rules for agents using the StatusDrift MCP server (uptime monitoring, incidents, status pages)
+alwaysApply: false
+---
+
+# StatusDrift
+
+- Start with `get_dashboard` or `list_monitors`. `search` turns a name into an ID.
+- For "why is it down?": `get_monitor_events`, `get_event_response`, `get_monitor_response_times`, `list_audit_log`, `list_incident_alerts`.
+- Status pages, their components, announcements and public incident updates are visible to customers. On-call overrides and test notifications reach people. Confirm with the user before creating or changing them.
+- Always confirm before a delete or remove tool: it cannot be undone.
+- Update tools change only the fields given. A few replace a whole list (escalation policy steps, on-call participants, a monitor's tags): read the current value first.
+- Times are ISO 8601. Ask for the timezone when the user gives a bare time.
+- Take uptime figures from the tools; do not estimate them.

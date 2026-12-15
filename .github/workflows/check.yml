@@ -1,0 +1,22 @@
+name: Check
+
+# The manifests agree with each other and fit the directories' limits.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check manifests and skills
+        run: scripts/check.sh
+      - name: Build the OpenAI plugin ZIP
+        run: scripts/build-openai-zip.sh
