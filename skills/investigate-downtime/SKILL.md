@@ -1,6 +1,6 @@
 ---
 name: investigate-downtime
-description: Find out why a StatusDrift monitor is down, slow or flapping, using the StatusDrift MCP tools. Use when the user asks why something StatusDrift monitors is down, slow or flapping, what happened to their monitors last night, or wants the cause of a StatusDrift alert or incident. Do not use for general questions about what an error or status code means: answer those without reading the account.
+description: Find out why a StatusDrift monitor is down, slow or flapping, using the StatusDrift MCP tools. Use when the user asks why something StatusDrift monitors is down, slow or flapping, what happened to their monitors last night, or wants the cause of a StatusDrift alert or incident. Do not use for general questions about what an error or status code means, which are answered without reading the account.
 ---
 
 # Investigate downtime

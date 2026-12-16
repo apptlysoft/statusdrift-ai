@@ -65,6 +65,10 @@ for skill in sorted(pathlib.Path('skills').iterdir()):
     fields = dict(line.split(': ', 1) for line in front.group(1).splitlines())
     if fields.get('name') != skill.name:
         problems.append(f'{skill.name}: name in frontmatter is {fields.get("name")}')
+    # Unquoted YAML: a colon followed by a space, or a # after a space, ends or breaks the value
+    for key, value in fields.items():
+        if not value.startswith('"') and (': ' in value or ' #' in value):
+            problems.append(f'{skill.name}: {key} has ": " or " #" in it, which is not valid in unquoted YAML')
     if not 20 <= len(fields.get('description', '')) <= 1024:
         problems.append(f'{skill.name}: description must be 20 to 1024 characters')
     for label, doc in (('README.md', readme), ('AGENTS.md', agents)):
@@ -77,6 +81,10 @@ print('manifests and skills:', 'ok' if not problems else f'{len(problems)} probl
 sys.exit(1 if problems else 0)
 PY
 
+# plugin/ (what Claude's plugin directory is given) matches the root
+scripts/sync-directory-plugin.sh --check
+
 if command -v claude >/dev/null; then
     claude plugin validate --strict . | tail -1
+    claude plugin validate --strict --profile directory plugin | tail -1
 fi

@@ -23,6 +23,7 @@ With it you can ask your agent things like:
 | `server.json` | The server's entry in the MCP Registry |
 | `AGENTS.md` | A short brief for any agent, to read or to paste into your own `AGENTS.md` |
 | `scripts/check.sh` | Checks the manifests against each other and against the directories' limits |
+| `plugin/` | The same plugin with only the files Claude's plugin directory accepts; written by `scripts/sync-directory-plugin.sh`, not edited by hand |
 | `scripts/build-openai-zip.sh` | Builds the ZIP for OpenAI's plugin directory into `dist/` |
 | `.github/workflows/` | Runs the checks on every push, and publishes `server.json` to the MCP Registry on request |
 
