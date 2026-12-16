@@ -86,5 +86,14 @@ scripts/sync-directory-plugin.sh --check
 
 if command -v claude >/dev/null; then
     claude plugin validate --strict . | tail -1
-    claude plugin validate --strict --profile directory plugin | tail -1
+    # plugin/ has no icon on purpose (see sync-directory-plugin.sh), so --strict would fail on
+    # that warning alone. Any other warning of the directory's still fails
+    report="$(claude plugin validate --profile directory plugin)"
+    others="$(grep -oE '\(([A-Z][A-Z0-9_]+)\)' <<<"$report" | grep -v 'ICON_MISSING' || true)"
+    if [ -n "$others" ]; then
+        echo "$report"
+        echo "✘ plugin/: directory warnings other than the missing icon: $others"
+        exit 1
+    fi
+    tail -1 <<<"$report"
 fi

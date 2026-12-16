@@ -24,8 +24,8 @@ manifest = json.loads((root / '.claude-plugin/plugin.json').read_text())
 keep = ('name', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords',
         'documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl')
 listed = {k: manifest[k] for k in keep if k in manifest}
-# No 'icon' field: the directory finds the icon at .claude-plugin/icon.png by itself, and its
-# review refuses an icon that any text in the plugin names, the manifest included
+# No icon, as a file or as an 'icon' field: the directory's policy check refused the plugin
+# with either (0.1.1 had both, 0.1.2 the file alone)
 (out / '.claude-plugin/plugin.json').write_text(json.dumps(listed, indent=2) + '\n')
 
 # The MCP server with type and url only: no extensions of other tools
@@ -34,7 +34,6 @@ servers = json.loads((root / '.mcp.json').read_text())['mcpServers']
     {'mcpServers': {name: {'type': server.get('type', 'http'), 'url': server['url']} for name, server in servers.items()}}, indent=2) + '\n')
 
 shutil.copytree(root / 'skills', out / 'skills')
-shutil.copy(root / 'assets/icon.png', out / '.claude-plugin/icon.png')
 shutil.copy(root / 'LICENSE', out / 'LICENSE')
 shutil.copy(root / 'scripts/directory-readme.md', out / 'README.md')
 
