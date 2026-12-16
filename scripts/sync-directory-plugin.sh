@@ -24,8 +24,8 @@ manifest = json.loads((root / '.claude-plugin/plugin.json').read_text())
 keep = ('name', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords',
         'documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl')
 listed = {k: manifest[k] for k in keep if k in manifest}
-# The directory wants the icon inside .claude-plugin
-listed['icon'] = './.claude-plugin/icon.png'
+# No 'icon' field: the directory finds the icon at .claude-plugin/icon.png by itself, and its
+# review refuses an icon that any text in the plugin names, the manifest included
 (out / '.claude-plugin/plugin.json').write_text(json.dumps(listed, indent=2) + '\n')
 
 # The MCP server with type and url only: no extensions of other tools
