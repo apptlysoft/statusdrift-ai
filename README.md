@@ -100,7 +100,7 @@ claude mcp add --transport http statusdrift https://mcp.statusdrift.com/mcp
 }
 ```
 
-That JSON goes in `.cursor/mcp.json` for Cursor. In Claude (web and desktop) and ChatGPT, add a custom connector with the URL.
+That JSON goes in `.cursor/mcp.json` for Cursor. In Claude (web and desktop), open Settings, then Connectors, choose Browse connectors and connect StatusDrift from the directory. In ChatGPT, add a custom connector with the URL.
 
 ## The MCP server
 

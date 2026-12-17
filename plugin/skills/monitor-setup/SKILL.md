@@ -15,7 +15,7 @@ The checks in the next section, the duplicate check included, come only after th
 
 ## Before creating anything
 
-1. `get_plan`: how many monitors are left and the shortest check interval. Plan the set to fit; say so if it does not.
+1. `get_plan`: how many monitors are left and the shortest check interval. Plan the set to fit; say so if it does not. Browser checks have their own limit and their own shortest interval (`features.playwrightMonitorLimit`, 0 when the plan has none, and `features.playwrightMinInterval`).
 2. `list_monitors` with a `search` for the host: do not create a second monitor for something already watched.
 3. `list_notification_channels`: where alerts can go. A monitor with no channel alerts nobody.
 4. `list_locations`: a monitor needs a `region` or `locationIds`. Pick the region closest to the users of the service.
@@ -34,9 +34,10 @@ Then propose the set to the user as a short table (name, type, target, interval)
 | DNS records keep their values | `DNS` | `dnsHostname`, then `add_dns_record` |
 | A cron job or worker still runs | `PUSH` | nothing: the job calls the heartbeat URL |
 | Page speed (Lighthouse) | `PAGESPEED` | `url`, see `list_pagespeed_regions` |
+| A flow works in a real browser (sign in, search, checkout) | `PLAYWRIGHT` | a Playwright script, see "Browser checks" below |
 | A provider you depend on (Stripe, AWS, GitHub) | `THIRD_PARTY` | `list_third_party_services` |
 
-A sensible start for one web service: `HTTPS` on the health endpoint or main page, `HTTPS` or `HTTP_KEYWORD` on one page that needs the database, `HTTPS_CERT` for the certificate, and a `PUSH` monitor per important scheduled job.
+A sensible start for one web service: `HTTPS` on the health endpoint or main page, `HTTPS` or `HTTP_KEYWORD` on one page that needs the database, `HTTPS_CERT` for the certificate, and a `PUSH` monitor per important scheduled job. Add a browser check for the one or two flows that earn the money (sign in, checkout) when the plan includes them: a page can answer 200 while its form no longer works.
 
 ## Create
 
@@ -46,9 +47,25 @@ A sensible start for one web service: `HTTPS` on the health endpoint or main pag
 - Set `notificationChannelIds`. If the right channel does not exist, offer `create_notification_channel`. `test_notification_channel` really sends a message: ask first.
 - For a `PUSH` monitor, give the user the heartbeat URL from the answer and a one-line example for their job, such as `curl -fsS <heartbeatUrl>` as its last step. Treat the URL as a secret.
 
+## Browser checks
+
+A `PLAYWRIGHT` monitor runs one `@playwright/test` spec in headless Chromium on a schedule and is down when a test fails.
+
+1. `list_playwright_regions`: the regions, the intervals, the limits of a script and the runtimes (each a pinned Playwright and Node version). The whole run has two minutes. Leave `runtime` out unless the user asks for one: a new check gets the default runtime.
+2. Write the script with the user. Ask what the flow is and what proves it worked; do not guess selectors, ask for them or for the page. Wrap each stage in `test.step()`, so a failure names the stage. Besides `@playwright/test` a script may import `otpauth`, `axios`, `jsonwebtoken` and `@faker-js/faker`.
+3. Keep logins out of the script: pass them as `envVars` with `secret: true` and read `process.env.NAME`. Ask the user for a test account made for monitoring, never a person's own login, and do not repeat a secret's value back.
+4. `test_playwright_script` runs the script once without saving or alerting. Fix it until it passes; a failed run names the failing step, and `get_playwright_trace_link` gives the user a link to the trace.
+5. `create_monitor` with `type: "PLAYWRIGHT"` and `playwright: { script, region, envVars }`. It needs no `region` or `locationIds` of its own.
+
+To change an existing check, read it with `get_monitor`: it has the script and `playwright.runtime`. Try the new script with `test_playwright_script`, giving `monitorId` (the stored secrets are used) and that `runtime`, then save it with `update_monitor`. A check stays on its runtime until someone changes it.
+
+When `get_monitor` shows a date in `playwright.runtimeEndOfLife`, the check's runtime is deprecated: after that day the check moves to the default runtime on its own, with a script nobody tried there. Tell the user. Try the script on the default runtime (`runtime` in `list_playwright_regions`) with `test_playwright_script`, fix what fails, and with the user's go-ahead move the check: `update_monitor` with `playwright: { runtime }`. Until that day it can be moved back the same way.
+
+A check must not change real data each run: no real orders, no new accounts every five minutes. Stop before the step that commits, or use a test mode.
+
 ## Verify
 
-`run_monitor_test` on each new monitor. A monitor that fails its first check is usually misconfigured (wrong URL, a redirect, authentication, a firewall): fix it with `update_monitor` before leaving it to alert.
+`run_monitor_test` on each new monitor (`run_playwright_check` for a browser check, which counts like a scheduled run and can alert). A monitor that fails its first check is usually misconfigured (wrong URL, a redirect, authentication, a firewall): fix it with `update_monitor` before leaving it to alert.
 
 ## Offer next
 
