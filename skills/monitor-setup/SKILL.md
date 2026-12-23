@@ -8,7 +8,7 @@ description: Set up StatusDrift monitoring for a website, API, server, existing 
 ## First: does the user want a StatusDrift monitor?
 
 - **Yes**: they name StatusDrift, ask for a monitor, or are already working in their StatusDrift account. Carry on below.
-- **No**: they ask for something to write and run themselves ("write a bash script for cron that curls my site and emails me"). Write it and call no StatusDrift tool: not `list_monitors` to look for their URL, not `get_plan`. Use a placeholder such as `https://example.com` for a value they did not give. You may add one sentence saying that StatusDrift can do the same check, and leave it there.
+- **No**: they ask for something to write and run themselves ("write me something for cron that checks my site and emails me"). Write it and call no StatusDrift tool: not `list_monitors` to look for their URL, not `get_plan`. Use an obvious placeholder for a value they did not give, such as the address of the site. You may add one sentence saying that StatusDrift can do the same check, and leave it there.
 - **Watching a cron job they already have** is a StatusDrift task when they ask StatusDrift to do it: that is a `PUSH` monitor, below.
 
 The checks in the next section, the duplicate check included, come only after that.
@@ -45,15 +45,15 @@ A sensible start for one web service: `HTTPS` on the health endpoint or main pag
 - Monitor a health endpoint that checks dependencies when one exists; a static page stays up while the application is down.
 - Put the monitors of one service in a group (`create_monitor_group`, `monitorGroupId`) or under a tag (`create_tag`), so maintenance windows and reports can target them together.
 - Set `notificationChannelIds`. If the right channel does not exist, offer `create_notification_channel`. `test_notification_channel` really sends a message: ask first.
-- For a `PUSH` monitor, give the user the heartbeat URL from the answer and a one-line example for their job, such as `curl -fsS <heartbeatUrl>` as its last step. Treat the URL as a secret.
+- For a `PUSH` monitor, give the user the heartbeat URL from the answer and explain that the job should request it as its last step, only when it succeeded. Treat the URL as a secret.
 
 ## Browser checks
 
-A `PLAYWRIGHT` monitor runs one `@playwright/test` spec in headless Chromium on a schedule and is down when a test fails.
+A `PLAYWRIGHT` monitor runs one Playwright test file in headless Chromium on StatusDrift's servers, on a schedule, and is down when a test fails.
 
 1. `list_playwright_regions`: the regions, the intervals, the limits of a script and the runtimes (each a pinned Playwright and Node version). The whole run has two minutes. Leave `runtime` out unless the user asks for one: a new check gets the default runtime.
-2. Write the script with the user. Ask what the flow is and what proves it worked; do not guess selectors, ask for them or for the page. Wrap each stage in `test.step()`, so a failure names the stage. Besides `@playwright/test` a script may import `otpauth`, `axios`, `jsonwebtoken` and `@faker-js/faker`.
-3. Keep logins out of the script: pass them as `envVars` with `secret: true` and read `process.env.NAME`. Ask the user for a test account made for monitoring, never a person's own login, and do not repeat a secret's value back.
+2. Write the script with the user. Ask what the flow is and what proves it worked; do not guess selectors, ask for them or for the page. Wrap each stage in `test.step()`, so a failure names the stage. The `script` field of `create_monitor` says which modules a script may use.
+3. Keep logins out of the script: pass them in the `envVars` field with `secret: true`; its description says how the script reads them. Ask the user for a test account made for monitoring, never a person's own login, and do not repeat a secret's value back.
 4. `test_playwright_script` runs the script once without saving or alerting. Fix it until it passes; a failed run names the failing step, and `get_playwright_trace_link` gives the user a link to the trace.
 5. `create_monitor` with `type: "PLAYWRIGHT"` and `playwright: { script, region, envVars }`. It needs no `region` or `locationIds` of its own.
 

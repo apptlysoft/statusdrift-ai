@@ -1,13 +1,13 @@
 # StatusDrift for Claude
 
-[StatusDrift](https://statusdrift.com) monitors websites, APIs, servers, scheduled jobs and domains, runs status pages and manages incidents. This plugin connects Claude to your StatusDrift account and adds seven skills for the common workflows.
+StatusDrift monitors websites, APIs, servers, scheduled jobs and domains, runs status pages and manages incidents. This plugin connects Claude to your StatusDrift account and adds seven skills for the common workflows.
 
 ## What it contains
 
-- **A connection to the StatusDrift MCP server**, hosted at `https://mcp.statusdrift.com/mcp`. This is the only address the plugin contacts.
+- **A connection to the StatusDrift MCP server**, hosted by StatusDrift. This is the only server the plugin contacts.
 - **Seven skills**, as Markdown: procedures Claude follows for a task.
 
-The plugin contains no code. Nothing runs on your computer, nothing is downloaded or installed, and there are no hooks.
+The plugin contains no code, and nothing in it runs on your computer.
 
 ## Skills
 
@@ -21,15 +21,9 @@ The plugin contains no code. Nothing runs on your computer, nothing is downloade
 | `status-page-update` | Announcements, component status and public updates |
 | `alert-delivery-check` | Why a StatusDrift alert did not arrive, and reviewing alert routing and on-call |
 
-## Install
+## Getting started
 
-In Claude Code:
-
-```
-/plugin install statusdrift --marketplace apptlysoft/statusdrift-ai
-```
-
-Then sign in to StatusDrift when Claude asks.
+Add StatusDrift from Claude's plugin directory, then sign in to StatusDrift when Claude asks.
 
 ## What you need
 
@@ -56,9 +50,6 @@ The plugin works only with what is kept in StatusDrift. It does not read other m
 
 ## More
 
-- About the MCP server: https://statusdrift.com/features/integrations/mcp-server/
-- Source and other agents (Cursor, Codex): https://github.com/apptlysoft/statusdrift-ai
-- Support: https://statusdrift.com/contact/
-- Privacy: https://statusdrift.com/privacy/
+The documentation, support, privacy policy and source code are linked from the plugin's manifest.
 
 MIT license.
